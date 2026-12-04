@@ -1,0 +1,21 @@
+export const ENTITY_CONFIG = {
+  wanderSpeed: 1.8,
+  chaseSpeed: 4.2,
+  investigateSpeed: 2.35,
+  searchSpeed: 2.0,
+  sightRangeMeters: 16,
+  sightFovCos: 0.25,
+  catchDistanceMeters: 1.15,
+  warningAudioDistanceMeters: 26,
+  lightFlickerDistanceMeters: 14,
+  minSpawnDistanceFromPlayerMeters: 40,
+  pathReplanIntervalSeconds: 0.45,
+  searchDurationSeconds: 6.5,
+  cooldownDurationSeconds: 4.5,
+  hearing: {
+    walkNoiseRadius: 7.0,
+    sprintNoiseRadius: 19.0,
+    pickupNoiseRadius: 13.0,
+    interactNoiseRadius: 14.0,
+  },
+} as const;
