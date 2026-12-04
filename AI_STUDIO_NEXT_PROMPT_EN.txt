@@ -1,0 +1,13 @@
+The imported BACKROOMS: LOST SIGNAL repository now contains a first Level 0 single-player prototype. Preserve the supplied GLB assets and current working features.
+
+FIRST: install dependencies, run `npm run build`, and run the app in the preview. Fix all TypeScript, build, and runtime errors before adding features. Test the controller in the browser, including the real GLB collision mesh, mobile joystick, touch-look, sprint, flashlight battery, pause/resume, and exit interaction. Report exact test results; do not claim a test that was not performed.
+
+NEXT MILESTONES (one at a time):
+1. Stabilize spawn placement and collision against the full Level 0 geometry on Android Chrome and desktop Chromium. Fix any stuck spots, wall tunneling, or frame-rate issues.
+2. Add one original non-graphic creature with actual navigation, patrol, sound investigation, player detection, chase, last-known-position search, and return-to-patrol states. Use the real level collision/navigation geometry; do not use a static monster model as a substitute for AI.
+3. Add environmental sound zones, more convincing fluorescent flicker, optional audio controls, and battery pickup points.
+4. Build Poolrooms as a separate playable map using the supplied Poolrooms GLB, with water material and pool ambience. Do not replace the GLB with primitives or screenshots.
+5. Only after both single-player maps are tested, implement a Node.js WebSocket backend with server-authoritative state, rooms/codes, max four players, reconnect/disconnect handling, shared monster/objectives, and exit validation. Do not simulate multiplayer with local duplicate characters.
+6. Profile actual Android devices and optimize toward stable 30 FPS. Report measured devices and frame-rate results.
+
+After every milestone: list changed files, exact tests performed and results, known limitations, and keep the project runnable. Do not claim AI, Poolrooms gameplay, networking, or production readiness before those features have been implemented and tested.
