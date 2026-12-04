@@ -1,0 +1,63 @@
+name: Import Backrooms project archive
+
+on:
+  push:
+    paths:
+      - "BACKROOMS_LOST_SIGNAL_Level0_Prototype_GitHub.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  unpack-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Verify and extract project
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="BACKROOMS_LOST_SIGNAL_Level0_Prototype_GitHub.zip"
+          if [ ! -f "$ARCHIVE" ]; then
+            echo "Archive is not present; nothing to import."
+            exit 0
+          fi
+
+          unzip -t "$ARCHIVE" >/dev/null
+          TEMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TEMP_DIR"' EXIT
+          unzip -q "$ARCHIVE" -d "$TEMP_DIR"
+
+          PROJECT="$TEMP_DIR/Backrooms_AI_Studio_GitHub_Project"
+          test -f "$PROJECT/package.json"
+          test -f "$PROJECT/src/GameViewport.tsx"
+          test -f "$PROJECT/public/assets/models/Backrooms_Level0_Environment.glb"
+          test -f "$PROJECT/public/assets/models/Poolrooms_Environment.glb"
+
+          cp -a "$PROJECT"/. .
+
+          touch .gitignore
+          grep -qxF '.env' .gitignore || printf '\n.env\n' >> .gitignore
+          grep -qxF '.env.*' .gitignore || printf '.env.*\n' >> .gitignore
+          grep -qxF '!.env.example' .gitignore || printf '!.env.example\n' >> .gitignore
+          grep -qxF 'node_modules/' .gitignore || printf 'node_modules/\n' >> .gitignore
+
+          rm -f "$ARCHIVE"
+
+      - name: Commit imported project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No project changes to commit."
+            exit 0
+          fi
+          git commit -m "Import Backrooms project and 3D assets"
+          git push
